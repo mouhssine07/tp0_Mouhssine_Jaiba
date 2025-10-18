@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Chat App - TP0</title>
+    <h:outputStylesheet library="css" name="style.css" />
+    <h:outputScript library="js" name="script.js" />
+</h:head>
+
+<h:body>
+    <h:form id="formChat">
+        <h3>Mini Chat Jakarta EE</h3>
+
+        <h:panelGrid columns="2" cellpadding="10">
+            <!-- Zone gauche : saisie + réponse -->
+            <h:panelGroup>
+                <p:selectOneMenu value="#{chatBean.role}" disabled="#{chatBean.roleSet}">
+                    <f:selectItem itemLabel="Choisir le rôle" itemValue="" />
+                    <f:selectItem itemLabel="Helpful assistant" itemValue="Helpful assistant" />
+                    <f:selectItem itemLabel="Traducteur français-anglais" itemValue="Traducteur français-anglais" />
+                    <f:selectItem itemLabel="Guide touristique" itemValue="Guide touristique" />
+                </p:selectOneMenu>
+
+                <br/><br/>
+                <h:outputLabel value="Question :" />
+                <h:inputTextarea value="#{chatBean.question}" rows="4" cols="40" />
+
+                <br/><br/>
+                <h:commandButton value="Envoyer" action="#{chatBean.envoyer}" />
+                <h:commandButton value="Nouveau chat" action="#{chatBean.nouveauChat}" />
+                <br/><br/>
+                <h:outputLabel value="Réponse :" />
+                <h:inputTextarea value="#{chatBean.reponse}" readonly="true" rows="4" cols="40" />
+            </h:panelGroup>
+
+            <!-- Zone droite : historique -->
+            <h:panelGroup>
+                <h:outputLabel value="Historique :" />
+                <h:inputTextarea value="#{chatBean.conversation}" readonly="true" rows="15" cols="40" />
+            </h:panelGroup>
+        </h:panelGrid>
+    </h:form>
+</h:body>
+</html>
